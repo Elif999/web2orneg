@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ozellik {
+            display: flex;
+
+        }
+
+        .metin {
+            margin-left: 10px;
+            border-left: 5px solid rgb(32, 125, 212);
+            padding: 0px 0px 0px 10px;
+            display: flex;
+            /* Metin kutusunun kendisini bir Flex konteyneri yaptık. */
+            flex-direction: column;
+            /* İçeriğin (p etiketi) dikeyde hizalanması için yönü dikey yaptık. */
+            justify-content: center;
+            /* Bu kural, metin içeriğini dikey eksende tam ortalar. */
+
+        }
+
+        #icerikler {
+            border: 1px solid gray;
+            border-radius: 10px;
+
+        }
+        #menu ul  {
+         margin-left: 0px;
+padding-left: 0px;
+     
+            
+            
+
+        }
+         #menu ul li a{
+            text-decoration: none;
+         }
+          #menu ul li a:hover{
+            color: rgb(123, 4, 235);
+         }
+        
+       
+    </style>
+</head>
+
+<body>
+    <nav id="menu">
+        <ul>
+
+            <li><a href="#icerikler">İçerikler</a></li>
+            <li><a href="#video1">Video-1</a></li>
+            <li><a href="#video2">Video-2</a></li>
+
+        </ul>
+
+
+
+    </nav>
+
+    <main>
+        <section id="icerikler">
+            <article class="ozellik">
+                <section id="video1">
+                    <h3>video-1</h3>
+                    <video controls width="500px" height="300px">
+                        <source src="videoplayback (1).mp4" type="video/mp4">
+                    </video>
+                </section>
+
+                <section class="metin">
+                    <p> Açıklama: Lorem ipsum dolor sit amet consectetur adipisicing elit. <br> <a href="#menu">Menu</a>
+                    </p>
+                </section>
+            </article>
+
+            <hr>
+
+
+            <article class="ozellik">
+                <section id="video2">
+                    <h3>video-2</h3>
+                    <video controls width="500px" height="300px">
+                        <source src="videoplayback (1).mp4" type="video/mp4">
+                    </video>
+                </section>
+
+                <section class="metin">
+                    <p> Açıklama: Lorem ipsum dolor sit amet consecte, dolorem, dignissi Lorem
+                        ipsum dolor sit amet. Lorem ipsum dolor sit amet....... <br> <a href="#menu">Menu</a> </p>
+                </section>
+            </article>
+        </section>
+    </main>
+
+</body>
+
+<!--
+
+Main mantıksal etiketi ne işe yarar:
+"Main mantıksal etiket" dediğimiz yapı, HTML'de **`<main>`** etiketidir. 🧠 Bu, `<nav>`, `<article>` ve `<section>` gibi semantik (anlamsal) etiketler ailesinin önemli bir üyesidir.
+
+### 🎯 `<main>` Etiketinin Mantığı
+
+`<main>` etiketinin tek bir görevi vardır: **Bir web sayfasının ana ve benzersiz içeriğini tanımlamak.**
+
+* **Ana İçerik:** Sayfanın temel konusunu veya işlevini oluşturan içeriği barındırır. Örneğin, bir blog yazısının metni,
+ bir ürün sayfasının ürün detayları veya bir haber makalesinin tam metni bu etiketin içine konulmalıdır.
+* **Ne İçermez:** Site genelinde tekrar eden veya ikincil önemde olan içerikler `<main>` etiketinin dışında kalmalıdır.
+     Bunlara örnek:
+    * Üst Bilgi (`<header>`)
+    * Alt Bilgi (`<footer>`)
+    * Gezinme Çubuğu (`<nav>`)
+    * Kenar Çubuğu (`<aside>`)
+* **Faydası (Erişilebilirlik):** Özellikle görme engelliler tarafından kullanılan ekran okuyucular için kritik öneme sahiptir. 
+Bu araçlar, kullanıcının site genelindeki menüleri, reklamları veya dipnotları atlayıp **doğrudan ana içeriğe** odaklanmasını sağlamak için `<main>` etiketini kullanır.
+
+---
+
+Şimdi tekrar senin "sınav örneği" koduna dönelim. Mantığını konuştuğumuz o iki bölümü (Yazılım ve Donanım) düşünelim.
+
+Linke tıklanana kadar o içeriği **gizlemek** için CSS'te kullanacağımız özellik, bir elementi tamamen görünmez yapan ve yer kaplamasını engelleyen özelliktir.
+
+Bu CSS özelliğinin adı nedir ve değeri ne olmalıdır? 🤔 (İpucu: İngilizce'de "görünüm" anlamına gelen bir kelime içerir.)
+
+
+
+
+
+______________________________________________________________________________________________
+
+
+Çok yaratıcı bir çözüm bulmuşsun\! 💡 `padding` kullanarak çerçevenin video yüksekliğine ulaşmasını sağlamak, eskiden çok kullanılan bir "hacks" yöntemiydi. Ancak dediğin gibi, bu **katı (brittle)** bir yöntemdir, çünkü video veya metin içeriği değişirse (örneğin video 50px daha uzun olursa) o `115px` değeri yetersiz kalır.
+
+Bu sorunu modern CSS'in gücü olan **Flexbox** ile çok daha zarif çözebiliriz.
+
+### ✅ Temiz Yöntem: Flexbox Esnekliğini Kullanmak
+
+Flexbox'ın en güzel özelliklerinden biri, bir kapsayıcıdaki öğelerin (senin durumunda video ve metin kutusu) otomatik olarak birbirinin yüksekliğine **esneyebilmesidir** (stretch).
+
+  * Senin `.ozellik` sınıfında `display: flex;` kullanmak, zaten bu esnemeyi tetikler. Normalde, öğeler en uzun öğenin yüksekliğine kadar uzar.
+  * Ancak sen, **`align-items: center;`** kullanarak metin kutusunun doğal esneme yeteneğini engellemiş ve onu sadece ortalamıştın.
+
+**Doğru Çözüm:**
+
+1.  **Esnekliğe İzin Ver:** `.ozellik` sınıfından **`align-items: center;`** kuralını kaldırarak (veya `stretch` yaparak) metin kutusunun video kadar uzamasına izin vereceğiz.
+2.  **Boşluğu `gap` ile Yönet:** Metin kutusuna verdiğin sabit `margin` ve `padding` değerlerini kaldırıp, aradaki boşluğu Flexbox'ın kendi **`gap`** özelliği ile ayarlayacağız.
+
+Şimdi bu adımları yapalım:
+
+```css
+/* METİN KUTUSU İYİLEŞTİRMESİ */
+.metin {
+    /* Eski PADDING değerlerini kaldır! */
+    margin-left: 10px; /* Bu da gidecek, gap kullanacağız */
+    border-left: 5px solid rgb(32, 125, 212);
+    padding: 0 0 0 10px; /* Sadece solda border ile metin arasına küçük bir padding bıraktık */
+}
+```
+
+Bu değişiklikleri yaptıktan sonra, video ve metin arasına **20px** boşluk bırakmak için `.ozellik` sınıfı CSS'te nasıl görünmelidir? 🤔
+
+
+-->
+</html>
+
+
+
